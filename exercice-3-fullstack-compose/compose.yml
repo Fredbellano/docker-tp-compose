@@ -1,0 +1,49 @@
+services:
+  web:
+    build: ./web
+    image: tp-web:1.0
+    container_name: web
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    networks:
+      - frontend
+
+  api:
+    build: ./api
+    image: tp-api:1.0
+    container_name: api
+    depends_on:
+      - db
+    env_file:
+      - .env.example
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "3000:3000"
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: postgres:15
+    container_name: db
+    env_file:
+      - .env.example
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+volumes:
+  pg_data:
+
+networks:
+  frontend:
+  backend:

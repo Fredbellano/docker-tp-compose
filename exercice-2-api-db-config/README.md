@@ -34,8 +34,16 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quelle difference entre `environment` et `env_file` ?
+
+env_file sert à  charger les variables depuis un fichier externe
+
+environment sert à definir des variables dans  compose.yml
+
 - Pourquoi un volume nomme est-il utile pour la base de donnees ?
+il permet de conserver les données PostgreSQL même si le conteneur est supprimé
+
 - Que garantit `depends_on` et que ne garantit-il pas ?
+depend_on garantit l'ordre de démarrage
 
 ## Criteres de validation
 
