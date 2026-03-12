@@ -1,0 +1,39 @@
+name: exercice_3
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  api:
+    build: ./api
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+    depends_on:
+      - api
+    networks:
+      - frontend
+
+volumes:
+  db_data:
+
+networks:
+  frontend:
+  backend:

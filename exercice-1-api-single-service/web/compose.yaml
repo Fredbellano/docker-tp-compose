@@ -1,0 +1,7 @@
+name: exercice_1
+
+services:
+  service1:
+    build: .
+    ports:
+      - "8080:80"
