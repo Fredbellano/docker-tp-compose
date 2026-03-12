@@ -1,0 +1,48 @@
+services:
+  web:
+    build:
+      context: ./web
+    image: exo3-web:latest
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    networks:
+      - frontend
+
+  api:
+    build:
+      context: ./api
+    image: exo3-api:latest
+    depends_on:
+      - db
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${DB_USER:-admin}
+      DB_PASSWORD: ${DB_PASSWORD:-secret}
+      DB_NAME: ${DB_NAME:-myapp}
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${DB_USER:-admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+      POSTGRES_DB: ${DB_NAME:-myapp}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - backend
+
+volumes:
+  db_data:
+
+networks:
+  frontend:
+  backend:

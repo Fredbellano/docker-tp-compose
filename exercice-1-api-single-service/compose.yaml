@@ -1,0 +1,7 @@
+services:
+  web:
+    build:
+      context: ./web
+    image: exo1-web:latest
+    ports:
+      - "8080:80"
