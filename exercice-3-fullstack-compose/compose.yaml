@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./web
+    image: web_app_image
+    container_name: web_service
+    ports:
+      - "${WEB_PORT}:80"
+    networks:
+      - frontend
+
+  api:
+    build: ./api
+    image: api_service_image
+    container_name: api_service
+    ports:
+      - "${API_PORT}:3000"
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    depends_on:
+      - db
+    networks:
+      - frontend
+      - backend
+
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+
+volumes:
+  pgdata:
+
+networks:
+  frontend:
+  backend:
