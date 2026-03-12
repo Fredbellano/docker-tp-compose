@@ -34,8 +34,13 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quelle difference entre `environment` et `env_file` ?
+environment est une variable de compose.yaml, tendis que env_file vient du fichier .env
+
 - Pourquoi un volume nomme est-il utile pour la base de donnees ?
+Il permet de conserver les données, meme si le conteneur est supprimé
+
 - Que garantit `depends_on` et que ne garantit-il pas ?
+il garantit que le conteneur démarre en premier, mais pas que le service es prêt
 
 ## Criteres de validation
 

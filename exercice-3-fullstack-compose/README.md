@@ -39,8 +39,13 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Pourquoi `api` doit-il etre connecte a deux reseaux dans cette architecture ?
+Pour etre connecte au frontend (service web), et le backend (la bdd)
+
 - Quel interet de combiner `build` et `image` sur un meme service ?
+build permet de creer l'image depuis le dockerfile, et image donne juste le nom
+
 - Pourquoi la base ne doit-elle pas etre publiee avec `ports` dans ce cas ?
+Pour qu'elle puisse etre accessible seulement via l'API (personne peut y acceder, donc c'est aussi une mesure de securite)
 
 ## Criteres de validation
 

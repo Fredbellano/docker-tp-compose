@@ -27,8 +27,13 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quel est l'avantage de decrire ce service dans un fichier plutot qu'avec `docker run` ?
+pouvoir lancer plusieurs services en une commande
+
 - Quelle difference entre le nom du service et le nom du conteneur cree ?
+le service est une définition dans compose.yaml, le conteneur est l’instance réelle qui est créée à partir de ce service. Un service peut créer plusieurs conteneurs si on scale.
+
 - Que permettent `docker compose ps` et `docker compose logs` pendant le diagnostic ?
+ps pour lister tous les conteneurs créés, avec status et ports, alors que logs affiche les logs (messages enregistrés) des conteneurs
 
 ## Criteres de validation
 
