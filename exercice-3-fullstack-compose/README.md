@@ -39,8 +39,13 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Pourquoi `api` doit-il etre connecte a deux reseaux dans cette architecture ?
+Isolation de la bdd avec le front
+
 - Quel interet de combiner `build` et `image` sur un meme service ?
+Build permet de construire une image et on utilise image pour donner un nom
+
 - Pourquoi la base ne doit-elle pas etre publiee avec `ports` dans ce cas ?
+Pour la sécurité
 
 ## Criteres de validation
 

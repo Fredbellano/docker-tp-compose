@@ -34,8 +34,13 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quelle difference entre `environment` et `env_file` ?
+env_file permet de mettre toutes les variables de façon externe au code
+
 - Pourquoi un volume nomme est-il utile pour la base de donnees ?
+Ca nous permet de le gérer plus facilement
+
 - Que garantit `depends_on` et que ne garantit-il pas ?
+Ca garantit que docker démarrera l'instance dépendante après l'autre pour s'assurer d'un bon fonctionnement dans l'exemple, api se charge après db. Mais il ne garantit pas que la bdd d'accepter tout de suite la connexion
 
 ## Criteres de validation
 

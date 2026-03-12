@@ -27,8 +27,13 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quel est l'avantage de decrire ce service dans un fichier plutot qu'avec `docker run` ?
+Eviter la répétition de commande et de tout centraliser dans une seule commande
+
 - Quelle difference entre le nom du service et le nom du conteneur cree ?
+Le nom du service c'est pour l'usage de docker compose et le nom du containeur c'est son nom réel
+
 - Que permettent `docker compose ps` et `docker compose logs` pendant le diagnostic ?
+Ca sert à vérifier que ça tourne correctement, et voir la liste des logs ainsi que le trafic de flux
 
 ## Criteres de validation
 
