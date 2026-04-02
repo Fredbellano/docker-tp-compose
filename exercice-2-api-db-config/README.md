@@ -34,8 +34,12 @@ Les commandes doivent etre fournies dans un fichier separe `COMMANDS.md`.
 ## Questions de reflexion
 
 - Quelle difference entre `environment` et `env_file` ?
+env_file permet de lire un fichier .env entier
+environment permet de définir ou surcharger des variables directement dans le YAML
 - Pourquoi un volume nomme est-il utile pour la base de donnees ?
+pour persister les données même si le conteneur est supprimé.
 - Que garantit `depends_on` et que ne garantit-il pas ?
+garantit que le conteneur démarre dans l’ordre, mais ne garantit pas que la base est prête pour les connexions.
 
 ## Criteres de validation
 
